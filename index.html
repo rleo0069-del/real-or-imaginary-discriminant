@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real or Imaginary?</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      background: #0f0f23;
+      color: #fff;
+      padding: 40px;
+    }
+    h1 { font-size: 2.5rem; margin: 20px 0; }
+    input, button {
+      padding: 12px;
+      margin: 10px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: none;
+    }
+    input { width: 80px; text-align: center; background: #1f1f3a; color: white; }
+    button {
+      background: #00ffaa;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 1.8rem;
+      min-height: 60px;
+    }
+    .real { color: #00ffaa; }
+    .imaginary { color: #ff44aa; }
+  </style>
+</head>
+<body>
+  <h1>Human Discriminant Test</h1>
+  <p><em>b² - 4ac ≥ 0 → Real Person</em></p>
+
+  <div>
+    <label>a: <input type="number" id="a" value="1"></label><br>
+    <label>b: <input type="number" id="b" value="5"></label><br>
+    <label>c: <input type="number" id="c" value="6"></label>
+  </div>
+
+  <button onclick="checkPerson()">Calculate Discriminant</button>
+
+  <div id="result"></div>
+
+  <p style="margin-top: 50px; opacity: 0.7;">
+    Inspired by <a href="https://x.com/Math_files/status/2053497884193292412" target="_blank" style="color:#aaa;">
+      @Math_files tweet
+    </a>
+  </p>
+
+  <script>
+    function checkPerson() {
+      const a = parseFloat(document.getElementById('a').value) || 0;
+      const b = parseFloat(document.getElementById('b').value) || 0;
+      const c = parseFloat(document.getElementById('c').value) || 0;
+
+      const discriminant = b*b - 4*a*c;
+      const resultDiv = document.getElementById('result');
+
+      if (discriminant >= 0) {
+        resultDiv.innerHTML = `✅ <span class="real">REAL PERSON</span><br><small>D = ${discriminant}</small>`;
+      } else {
+        resultDiv.innerHTML = `🌫️ <span class="imaginary">IMAGINARY</span><br><small>D = ${discriminant}</small>`;
+      }
+    }
+  </script>
+</body>
+</html>
